@@ -3307,7 +3307,7 @@
         const isDeposit = i.kind === 'deposit';
         const isCashIn = i.kind === 'cashin';
         const colorClass = isDeposit ? '' : (i.kind === 'in' || isCashIn ? 'income' : 'expense');
-        const sign = isDeposit ? '\u2212' : '+';
+        const sign = (isDeposit || i.kind === 'out') ? '\u2212' : '+';
         const tagLabel = isDeposit ? 'إيداع بنكي' : isCashIn ? 'إضافة نقد للخزينة' : (i.kind === 'in' ? 'نقد وارد' : 'نقد صادر');
         const deleteBtn = (isDeposit || isCashIn) ? `<button type="button" class="txn-void-btn danger" style="margin-top:4px;" data-hard-delete-deposit="${i.id}">حذف نهائي</button>` : '';
         const tint = isDeposit ? 'cash' : (i.kind === 'in' || isCashIn ? 'income' : 'expense');
