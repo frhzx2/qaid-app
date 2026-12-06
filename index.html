@@ -3233,7 +3233,7 @@
   function cashBalanceAllTime(){
     let bal = 0;
     state.transactions.forEach(t => {
-      if(t.voided) return;
+      if(t.voided || t.isReversal) return;
       if(t.cashAmount){
         bal += (t.type === 'income' ? t.cashAmount : -t.cashAmount);
       }
@@ -3247,7 +3247,7 @@
   function cashEvents(){
     const events = [];
     state.transactions.forEach(t => {
-      if(t.voided || !t.cashAmount) return;
+      if(t.voided || t.isReversal || !t.cashAmount) return;
       events.push({
         id: t.id, txnId: t.id,
         date: t.date,
@@ -3351,7 +3351,7 @@
   function bankEvents(){
     const ev = [];
     state.transactions.forEach(t => {
-      if(t.voided || !t.bankAmount) return;
+      if(t.voided || t.isReversal || !t.bankAmount) return;
       ev.push({ src: 'txn', id: t.id, date: t.date, dir: t.type === 'income' ? 'in' : 'out', amount: t.bankAmount, tag: t.type === 'income' ? 'إيراد بنكي' : 'مصروف بنكي',
         label: rowCatLabel(t) + (t.description ? ' — ' + t.description : ''), sortKey: t.date + '_' + (t.createdAt || '') });
     });
@@ -3406,7 +3406,7 @@
   function computeCashBalanceAsOf(dateExclusiveBefore){
     let bal = 0;
     state.transactions.forEach(t => {
-      if(t.voided || !t.cashAmount) return;
+      if(t.voided || t.isReversal || !t.cashAmount) return;
       if(t.date < dateExclusiveBefore) bal += (t.type === 'income' ? t.cashAmount : -t.cashAmount);
     });
     state.cashDeposits.forEach(d => { if(d.date < dateExclusiveBefore) bal += (d.kind === 'cash_in' ? d.amount : -d.amount); });
